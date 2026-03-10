@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emnic Arts — Creative Design Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Epilogue:wght@200;400;700;900&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0B0906;--ash:#F7F3EE;--ember:#E8500A;--ember-dim:#C4400A;
+  --fog:#1C1917;--smoke:#2E2825;--pale:#9E9189;--line:rgba(232,80,10,0.15);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Epilogue',sans-serif;--mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ink);color:var(--ash);overflow-x:hidden;line-height:1}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:var(--ember)}
+body::before{content:'';position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:0.032;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size:180px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.6rem 5vw;display:flex;align-items:center;justify-content:space-between;transition:background .4s,border-color .4s}
+nav.scrolled{background:rgba(11,9,6,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.nav-brand{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+.nav-emblem{width:42px;height:42px;background:var(--ember);display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--ash);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);transition:transform .4s}
+.nav-brand:hover .nav-emblem{transform:rotate(30deg)}
+.nav-wordmark{font-family:var(--serif);font-weight:600;font-size:1.1rem;color:var(--ash);letter-spacing:.05em}
+.nav-wordmark em{font-style:italic;font-weight:300;color:var(--pale);font-size:.72rem;display:block;letter-spacing:.2em;margin-top:-2px;font-family:var(--mono)}
+.nav-center{display:flex;gap:2.5rem}
+.nav-center a{text-decoration:none;color:var(--pale);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;position:relative;padding-bottom:2px;transition:color .25s}
+.nav-center a::after{content:'';position:absolute;bottom:-2px;left:0;right:100%;height:1px;background:var(--ember);transition:right .3s ease}
+.nav-center a:hover{color:var(--ash)}.nav-center a:hover::after{right:0}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+.nav-contact{display:flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--ash);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--line);padding:.55rem 1.2rem;transition:background .3s,border-color .3s,color .3s}
+.nav-contact:hover{background:var(--ember);border-color:var(--ember)}
+.hamburger{display:none;background:none;border:none;color:var(--ash);cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-left{background:var(--ink);padding:14vh 5vw 8vh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;z-index:2}
+.hero-left::after{content:'';position:absolute;right:-60px;top:0;bottom:0;width:120px;background:var(--ink);clip-path:polygon(0 0,40% 0,100% 100%,0 100%);z-index:5}
+.hero-right{background:var(--fog);position:relative;overflow:hidden}
+.hero-lines{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(rgba(232,80,10,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(232,80,10,.05) 1px,transparent 1px);
+  background-size:80px 80px}
+.hero-index{font-family:var(--mono);font-size:.65rem;color:var(--ember);letter-spacing:.3em;margin-bottom:2.5rem;display:flex;align-items:center;gap:1rem}
+.hero-index::before{content:'';width:40px;height:1px;background:var(--ember)}
+.hero-headline{font-family:var(--serif);font-size:clamp(4.5rem,7.5vw,9rem);font-weight:300;line-height:.88;letter-spacing:-.02em}
+.hero-headline .row-italic{font-style:italic;color:var(--ember);display:block}
+.hero-headline .row-bold{font-weight:700;display:block;color:var(--ash)}
+.hero-headline .row-outline{-webkit-text-stroke:1px rgba(247,243,238,.25);color:transparent;display:block}
+.hero-body{margin-top:3rem;max-width:380px;font-size:.88rem;color:var(--pale);line-height:1.75;font-weight:200;border-left:1px solid var(--ember);padding-left:1.5rem}
+.hero-actions{margin-top:3rem;display:flex;align-items:center;gap:2rem}
+.btn-ember{background:var(--ember);color:var(--ash);padding:.9rem 2rem;font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--ember);transition:background .3s,color .3s;position:relative;overflow:hidden}
+.btn-ember::before{content:'';position:absolute;inset:0;background:var(--ash);transform:translateX(-102%);transition:transform .35s ease}
+.btn-ember:hover::before{transform:translateX(0)}.btn-ember:hover{color:var(--ember)}
+.btn-ember span,.btn-ember svg{position:relative;z-index:1}
+.btn-text{color:var(--pale);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:.5rem;transition:color .25s}
+.btn-text:hover{color:var(--ash)}
+.hero-canvas{position:absolute;inset:0;background:linear-gradient(160deg,#1a0e08 0%,#0d0907 40%,#1c1410 100%)}
+.hero-orb-1{position:absolute;width:420px;height:420px;border-radius:50%;top:-100px;right:-80px;background:radial-gradient(ellipse,rgba(232,80,10,.18) 0%,transparent 70%);animation:breathe 6s ease-in-out infinite}
+.hero-orb-2{position:absolute;width:300px;height:300px;border-radius:50%;bottom:80px;left:20px;background:radial-gradient(ellipse,rgba(160,82,45,.12) 0%,transparent 70%);animation:breathe 8s ease-in-out infinite reverse}
+@keyframes breathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.08) translateY(-15px)}}
+.hero-bg-text{position:absolute;bottom:-20px;left:-20px;right:-20px;font-family:var(--serif);font-size:9rem;font-weight:700;color:rgba(232,80,10,.04);white-space:nowrap;overflow:hidden;letter-spacing:-.05em;pointer-events:none;line-height:1;transform:rotate(-5deg)}
+.hero-vert-text{position:absolute;right:2rem;top:50%;transform:translateY(-50%) rotate(90deg);font-family:var(--mono);font-size:.58rem;letter-spacing:.4em;color:rgba(158,145,137,.4);white-space:nowrap}
+.hero-stat-cards{position:absolute;inset:0;pointer-events:none}
+.hsc{position:absolute;background:rgba(247,243,238,.04);border:1px solid rgba(232,80,10,.2);backdrop-filter:blur(12px);padding:1.2rem 1.6rem}
+.hsc-1{top:22%;right:8%;animation:floatA 5s ease-in-out infinite}
+.hsc-2{top:52%;left:4%;animation:floatB 6s ease-in-out infinite}
+.hsc-3{bottom:18%;right:12%;animation:floatA 7s ease-in-out infinite 1s}
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hsc-num{font-family:var(--serif);font-size:2.2rem;font-weight:600;color:var(--ember);line-height:1}
+.hsc-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(--pale);text-transform:uppercase;margin-top:.3rem}
+
+/* TICKER */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:.9rem 0;background:rgba(232,80,10,.03)}
+.ticker-inner{display:flex;gap:0;width:max-content;animation:ticker-run 25s linear infinite}
+.ticker-inner:hover{animation-play-state:paused}
+@keyframes ticker-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-item{display:flex;align-items:center;gap:1.2rem;padding:0 2.5rem;font-family:var(--mono);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--pale);white-space:nowrap;border-right:1px solid var(--line)}
+.tick-icon{color:var(--ember);flex-shrink:0}
+
+/* SERVICES */
+.section-services{padding:10rem 5vw}
+.section-label{display:flex;align-items:center;gap:1.2rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ember);margin-bottom:3rem}
+.section-label::after{content:'';flex:0 0 60px;height:1px;background:var(--ember)}
+.services-layout{display:grid;grid-template-columns:1fr 2.2fr;gap:6rem;align-items:start}
+.services-left h2{font-family:var(--serif);font-size:clamp(3rem,5vw,5.5rem);font-weight:300;line-height:1;color:var(--ash)}
+.services-left h2 em{font-style:italic;color:var(--ember)}
+.services-left p{margin-top:2rem;font-size:.85rem;color:var(--pale);line-height:1.8;font-weight:200;max-width:260px}
+.services-left .s-cta{margin-top:2.5rem;display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ash);font-family:var(--mono);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--ember);padding-bottom:.3rem;transition:color .25s,gap .25s}
+.services-left .s-cta:hover{color:var(--ember);gap:1.2rem}
+.services-right{border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:3rem 1fr auto;align-items:start;gap:1.5rem;padding:2.2rem 0;border-bottom:1px solid var(--line);cursor:default;transition:background .3s;position:relative}
+.svc::before{content:'';position:absolute;left:-5vw;right:-5vw;top:0;bottom:0;background:rgba(232,80,10,.03);opacity:0;transition:opacity .3s}
+.svc:hover::before{opacity:1}
+.svc-index{font-family:var(--mono);font-size:.62rem;color:var(--ember);letter-spacing:.1em;padding-top:.15rem}
+.svc-name{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--ash);letter-spacing:.02em;margin-bottom:.5rem;transition:color .25s}
+.svc:hover .svc-name{color:var(--ember)}
+.svc-desc{font-size:.8rem;color:var(--pale);line-height:1.7;max-width:380px;font-weight:200}
+.svc-icon{color:var(--ember);opacity:.4;padding-top:.1rem;transition:opacity .3s,transform .3s}
+.svc:hover .svc-icon{opacity:1;transform:scale(1.2) rotate(10deg)}
+
+/* ARTWORK STRIP */
+.artwork-strip{height:480px;overflow:hidden;position:relative;background:var(--fog)}
+.artwork-strip-inner{display:flex;gap:3px;height:100%;animation:art-scroll 35s linear infinite;width:max-content}
+.artwork-strip-inner:hover{animation-play-state:paused}
+@keyframes art-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.art-tile{flex-shrink:0;height:100%;width:280px;position:relative;overflow:hidden;background:var(--smoke)}
+.art-tile-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.8rem;padding:2rem;transition:transform .5s ease}
+.art-tile:hover .art-tile-inner{transform:scale(1.04)}
+.art-tile-cat{font-family:var(--mono);font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--pale)}
+.art-tile-name{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--ash);text-align:center;line-height:1.2}
+.art-tile-icon{color:var(--ember);margin-bottom:.5rem}
+.art-tile:nth-child(3n) .art-tile-inner{background:rgba(232,80,10,.06)}
+.art-tile:nth-child(5n) .art-tile-inner{background:rgba(160,82,45,.08)}
+.art-tile-num{position:absolute;bottom:1.2rem;right:1.5rem;font-family:var(--serif);font-size:4rem;font-weight:700;color:rgba(232,80,10,.06);line-height:1}
+
+/* STICKY SCROLL */
+.sticky-text-section{height:250vh;position:relative}
+.sticky-text-inner{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:5vw}
+.sticky-phrase{font-family:var(--serif);font-size:clamp(5rem,12vw,14rem);font-weight:300;line-height:.88;text-align:center;will-change:transform,opacity}
+.sticky-phrase .sp-line{display:block;overflow:hidden}
+.sticky-phrase .sp-word{display:inline-block;transform:translateY(100%);opacity:0;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .8s ease}
+.sticky-phrase.visible .sp-word{transform:translateY(0);opacity:1}
+.sticky-phrase .sp-word:nth-child(2){transition-delay:.1s}
+.sticky-phrase em{font-style:italic;color:var(--ember)}
+#scale-word{display:inline-block}
+
+/* PORTFOLIO */
+.section-portfolio{padding:10rem 5vw;background:#080604}
+.portfolio-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:5rem}
+.portfolio-title{font-family:var(--serif);font-size:clamp(3rem,5vw,5.5rem);font-weight:300;line-height:1}
+.portfolio-title em{font-style:italic;color:var(--ember)}
+.portfolio-filter{display:flex;gap:.5rem}
+.pf-btn{font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;padding:.5rem 1rem;border:1px solid var(--line);background:none;color:var(--pale);cursor:pointer;transition:all .25s}
+.pf-btn.active,.pf-btn:hover{background:var(--ember);border-color:var(--ember);color:var(--ash)}
+.portfolio-bento{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(3,200px);gap:3px}
+.pb-item{position:relative;overflow:hidden;background:var(--smoke);cursor:pointer}
+.pb-item-1{grid-column:1/6;grid-row:1/3}
+.pb-item-2{grid-column:6/9;grid-row:1/2}
+.pb-item-3{grid-column:9/13;grid-row:1/2}
+.pb-item-4{grid-column:6/10;grid-row:2/4}
+.pb-item-5{grid-column:10/13;grid-row:2/3}
+.pb-item-6{grid-column:1/4;grid-row:3/4}
+.pb-item-7{grid-column:4/6;grid-row:3/4}
+.pb-item-8{grid-column:10/13;grid-row:3/4}
+.pb-visual{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .6s ease}
+.pb-item:hover .pb-visual{transform:scale(1.05)}
+.pb-label{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,9,6,.9) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;opacity:0;transition:opacity .4s}
+.pb-item:hover .pb-label{opacity:1}
+.pb-cat{font-family:var(--mono);font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ember);margin-bottom:.4rem}
+.pb-name{font-family:var(--serif);font-size:1.1rem;font-weight:600}
+
+/* PROCESS */
+.section-process{padding:10rem 5vw;background:var(--fog)}
+.process-wrap{display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center}
+.process-text h2{font-family:var(--serif);font-size:clamp(3rem,5vw,5.5rem);font-weight:300;line-height:1}
+.process-text h2 em{font-style:italic;color:var(--ember)}
+.process-text p{margin-top:1.5rem;font-size:.85rem;color:var(--pale);line-height:1.8;font-weight:200}
+.process-steps-list{display:flex;flex-direction:column;gap:0}
+.ps-item{display:grid;grid-template-columns:4rem 1fr;gap:1.5rem;padding:2rem 0;border-bottom:1px solid var(--line);align-items:start;cursor:default}
+.ps-num{font-family:var(--serif);font-size:3rem;font-weight:600;color:rgba(232,80,10,.2);line-height:1;transition:color .3s}
+.ps-item:hover .ps-num{color:var(--ember)}
+.ps-head{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--ash);margin-bottom:.5rem}
+.ps-body{font-size:.8rem;color:var(--pale);line-height:1.7;font-weight:200}
+
+/* ABOUT */
+.section-about{padding:10rem 5vw;display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center}
+.about-frame{border:1px solid var(--line);padding:3rem;background:linear-gradient(145deg,#120c07,#0b0906);position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem}
+.about-frame::before{content:'';position:absolute;top:-1px;left:-1px;width:40px;height:40px;border-top:2px solid var(--ember);border-left:2px solid var(--ember)}
+.about-frame::after{content:'';position:absolute;bottom:-1px;right:-1px;width:40px;height:40px;border-bottom:2px solid var(--ember);border-right:2px solid var(--ember)}
+.about-monogram{font-family:var(--serif);font-size:9rem;font-weight:700;color:var(--ember);line-height:1;opacity:.9}
+.about-studio-name{font-family:var(--mono);font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:var(--pale)}
+.about-divider{width:40px;height:1px;background:var(--ember)}
+.about-tagline{font-family:var(--serif);font-style:italic;font-size:1rem;color:rgba(247,243,238,.4);text-align:center}
+.about-accent-block{position:absolute;bottom:-2rem;right:-2rem;background:var(--ember);padding:1.5rem 1.8rem;clip-path:polygon(0 0,100% 0,100% 78%,88% 100%,0 100%)}
+.about-accent-block .num{font-family:var(--serif);font-size:2.5rem;font-weight:700;color:var(--ash);line-height:1}
+.about-accent-block .lbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:rgba(247,243,238,.7);margin-top:.2rem}
+.about-content h2{font-family:var(--serif);font-size:clamp(2.5rem,4vw,4.5rem);font-weight:300;line-height:1.05;margin-bottom:1.5rem}
+.about-content h2 em{font-style:italic;color:var(--ember)}
+.about-content p{font-size:.85rem;color:var(--pale);line-height:1.85;font-weight:200;margin-bottom:1.2rem}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:2rem 0}
+.tool-pill{display:flex;align-items:center;gap:.6rem;border:1px solid var(--line);padding:.5rem .8rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.15em;color:var(--pale);text-transform:uppercase;transition:border-color .25s,color .25s}
+.tool-pill:hover{border-color:var(--ember);color:var(--ash)}
+.tool-pill svg{color:var(--ember)}
+
+/* TESTIMONIALS */
+.section-testimonials{padding:10rem 5vw;background:#080604;overflow:hidden}
+.test-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:5rem}
+.test-header h2{font-family:var(--serif);font-size:clamp(3rem,5vw,5.5rem);font-weight:300;line-height:1}
+.test-header h2 em{font-style:italic;color:var(--ember)}
+.test-header p{font-size:.85rem;color:var(--pale);line-height:1.8;font-weight:200;align-self:flex-end}
+.test-scroll{display:flex;gap:1.5px;overflow:hidden}
+.test-track{display:flex;gap:1.5px;width:max-content;animation:test-run 35s linear infinite}
+.test-track:hover{animation-play-state:paused}
+@keyframes test-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.t-card{width:360px;flex-shrink:0;background:var(--fog);border:1px solid var(--line);padding:2.5rem}
+.t-card-quote{font-family:var(--serif);font-size:4rem;font-weight:600;color:rgba(232,80,10,.25);line-height:.8;margin-bottom:1.2rem}
+.t-card-text{font-family:var(--serif);font-style:italic;font-size:1rem;color:rgba(247,243,238,.75);line-height:1.7;font-weight:300;margin-bottom:2rem}
+.t-card-author{display:flex;align-items:center;gap:1rem}
+.t-avatar-circle{width:44px;height:44px;border-radius:50%;background:rgba(232,80,10,.15);border:1px solid rgba(232,80,10,.3);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.1rem;font-weight:600;color:var(--ember)}
+.t-name{font-family:var(--sans);font-weight:700;font-size:.85rem}
+.t-role{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:var(--pale);margin-top:.2rem}
+
+/* CTA */
+.section-cta{padding:12rem 5vw;position:relative;overflow:hidden;background:var(--ink)}
+.cta-bg-orb{position:absolute;width:900px;height:600px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(232,80,10,.1) 0%,transparent 70%);pointer-events:none}
+.cta-bg-text{position:absolute;bottom:-3rem;left:-2rem;right:-2rem;font-family:var(--serif);font-size:22vw;font-weight:700;color:rgba(232,80,10,.03);white-space:nowrap;pointer-events:none;letter-spacing:-.06em;line-height:1}
+.cta-inner{position:relative;z-index:1;text-align:center}
+.cta-eyebrow{font-family:var(--mono);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ember);display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:2.5rem}
+.cta-eyebrow::before,.cta-eyebrow::after{content:'';width:40px;height:1px;background:var(--ember)}
+.cta-h{font-family:var(--serif);font-size:clamp(4rem,9vw,11rem);font-weight:300;line-height:.9;margin-bottom:3rem}
+.cta-h em{font-style:italic;color:var(--ember);display:block}
+.cta-h strong{font-weight:700}
+.cta-sub{font-size:.9rem;color:var(--pale);max-width:480px;margin:0 auto 3rem;line-height:1.75;font-weight:200}
+.cta-actions{display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap}
+.cta-phone{display:flex;align-items:center;gap:.8rem;font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--ash);text-decoration:none;border-bottom:1px solid rgba(247,243,238,.15);padding-bottom:.3rem;transition:color .25s,border-color .25s}
+.cta-phone:hover{color:var(--ember);border-color:var(--ember)}
+.cta-email{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;color:var(--pale);text-decoration:none;transition:color .25s}
+.cta-email:hover{color:var(--ember)}
+
+/* FOOTER */
+footer{background:#060503;border-top:1px solid var(--line);padding:6rem 5vw 0}
+.footer-main{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;padding-bottom:5rem;border-bottom:1px solid var(--line)}
+.footer-brand-desc{margin-top:1.5rem;font-size:.82rem;color:var(--pale);line-height:1.75;font-weight:200;max-width:260px}
+.footer-socials{display:flex;gap:.8rem;margin-top:2rem}
+.fsoc{width:38px;height:38px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--pale);text-decoration:none;transition:background .25s,border-color .25s,color .25s}
+.fsoc:hover{background:var(--ember);border-color:var(--ember);color:var(--ash)}
+.footer-col-h{font-family:var(--mono);font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ember);margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem}
+.footer-col-h::before{content:'';width:12px;height:1px;background:var(--ember)}
+.footer-col-links{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.footer-col-links a{text-decoration:none;color:var(--pale);font-size:.82rem;display:flex;align-items:center;gap:.5rem;transition:color .25s,gap .25s}
+.footer-col-links a:hover{color:var(--ash);gap:.9rem}
+.footer-col-links a svg{color:var(--ember);opacity:0;transition:opacity .25s}
+.footer-col-links a:hover svg{opacity:1}
+.footer-bottom{padding:1.8rem 0;display:flex;justify-content:space-between;align-items:center}
+.footer-bottom p{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:rgba(158,145,137,.5)}
+.footer-bottom a{color:var(--ember);text-decoration:none}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(48px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.r.in{opacity:1;transform:translateY(0)}
+.r-l{opacity:0;transform:translateX(-48px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.r-l.in{opacity:1;transform:translateX(0)}
+.r-r{opacity:0;transform:translateX(48px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.r-r.in{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:14vh 5vw 6vh}
+  .hero-left::after{display:none}
+  .hero-right{height:400px}
+  .services-layout{grid-template-columns:1fr;gap:3rem}
+  .process-wrap{grid-template-columns:1fr;gap:4rem}
+  .section-about{grid-template-columns:1fr;gap:4rem}
+  .about-visual-wrap{max-width:400px}
+  .footer-main{grid-template-columns:1fr 1fr}
+  .test-header{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  nav{padding:1.2rem 5vw}
+  .nav-center,.nav-contact{display:none}
+  .hamburger{display:block}
+  .hero-headline{font-size:clamp(3.5rem,12vw,6rem)}
+  .portfolio-bento{grid-template-columns:1fr 1fr;grid-template-rows:none}
+  .pb-item-1{grid-column:1/3;grid-row:auto;height:260px}
+  .pb-item-2,.pb-item-3,.pb-item-4,.pb-item-5{grid-column:auto;grid-row:auto;height:200px}
+  .pb-item-6,.pb-item-7,.pb-item-8{grid-column:auto;height:160px}
+  .portfolio-header{flex-direction:column;align-items:flex-start;gap:1.5rem}
+  .hsc-2{display:none}
+  footer{padding:4rem 5vw 0}
+  .footer-main{grid-template-columns:1fr;gap:2.5rem}
+}
+@media(max-width:480px){
+  .hero-headline{font-size:clamp(3rem,14vw,5rem)}
+  .hero-actions{flex-direction:column;align-items:flex-start}
+  .cta-h{font-size:clamp(3rem,12vw,6rem)}
+  .sticky-phrase{font-size:clamp(3.5rem,14vw,7rem)}
+}
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="#" class="nav-brand">
+    <div class="nav-emblem">EA</div>
+    <div class="nav-wordmark">Emnic Arts<em>Creative Studio</em></div>
+  </a>
+  <div class="nav-center">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#process">Process</a>
+  </div>
+  <div class="nav-right">
+    <a href="#contact" class="nav-contact">
+      <i data-lucide="mail" style="width:14px;height:14px"></i>
+      Start a Project
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <i data-lucide="menu" style="width:22px;height:22px"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-index">01 / STUDIO</div>
+    <h1 class="hero-headline">
+      <span class="row-italic">Design</span>
+      <span class="row-bold">That Moves</span>
+      <span class="row-outline">People</span>
+    </h1>
+    <p class="hero-body">Emnic Arts is a Blantyre-based creative studio crafting visual identities, advertising, and experiences for brands that refuse to be ordinary.</p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-ember">
+        <span>View Work</span>
+        <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+      </a>
+      <a href="#contact" class="btn-text">
+        <i data-lucide="phone" style="width:14px;height:14px"></i>
+        Let's Talk
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-canvas"></div>
+    <div class="hero-orb-1"></div>
+    <div class="hero-orb-2"></div>
+    <div class="hero-bg-text">EMNIC ARTS</div>
+    <div class="hero-vert-text">BLANTYRE — MALAWI — 2020</div>
+    <div class="hero-stat-cards">
+      <div class="hsc hsc-1">
+        <div class="hsc-num">200+</div>
+        <div class="hsc-label">Projects Delivered</div>
+      </div>
+      <div class="hsc hsc-2">
+        <div class="hsc-num">50+</div>
+        <div class="hsc-label">Happy Clients</div>
+      </div>
+      <div class="hsc hsc-3">
+        <div class="hsc-num">4yr</div>
+        <div class="hsc-label">Studio Experience</div>
+      </div>
+    </div>
+    <div class="hero-lines"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="tick-item"><i data-lucide="hexagon" class="tick-icon" style="width:12px;height:12px"></i>Brand Identity</div>
+    <div class="tick-item"><i data-lucide="layout" class="tick-icon" style="width:12px;height:12px"></i>Social Media Design</div>
+    <div class="tick-item"><i data-lucide="printer" class="tick-icon" style="width:12px;height:12px"></i>Print &amp; Packaging</div>
+    <div class="tick-item"><i data-lucide="calendar" class="tick-icon" style="width:12px;height:12px"></i>Event Posters</div>
+    <div class="tick-item"><i data-lucide="camera" class="tick-icon" style="width:12px;height:12px"></i>Photography Layouts</div>
+    <div class="tick-item"><i data-lucide="gift" class="tick-icon" style="width:12px;height:12px"></i>Celebration Cards</div>
+    <div class="tick-item"><i data-lucide="monitor" class="tick-icon" style="width:12px;height:12px"></i>Digital Advertising</div>
+    <div class="tick-item"><i data-lucide="pen-tool" class="tick-icon" style="width:12px;height:12px"></i>Logo Design</div>
+    <div class="tick-item"><i data-lucide="hexagon" class="tick-icon" style="width:12px;height:12px"></i>Brand Identity</div>
+    <div class="tick-item"><i data-lucide="layout" class="tick-icon" style="width:12px;height:12px"></i>Social Media Design</div>
+    <div class="tick-item"><i data-lucide="printer" class="tick-icon" style="width:12px;height:12px"></i>Print &amp; Packaging</div>
+    <div class="tick-item"><i data-lucide="calendar" class="tick-icon" style="width:12px;height:12px"></i>Event Posters</div>
+    <div class="tick-item"><i data-lucide="camera" class="tick-icon" style="width:12px;height:12px"></i>Photography Layouts</div>
+    <div class="tick-item"><i data-lucide="gift" class="tick-icon" style="width:12px;height:12px"></i>Celebration Cards</div>
+    <div class="tick-item"><i data-lucide="monitor" class="tick-icon" style="width:12px;height:12px"></i>Digital Advertising</div>
+    <div class="tick-item"><i data-lucide="pen-tool" class="tick-icon" style="width:12px;height:12px"></i>Logo Design</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section-services" id="services">
+  <div class="section-label r">Our Capabilities</div>
+  <div class="services-layout">
+    <div class="services-left r">
+      <h2>What We<br><em>Create</em></h2>
+      <p>From brand foundations to fully executed campaigns — every project is approached with the same obsessive attention to craft.</p>
+      <a href="#contact" class="s-cta">
+        Commission a Project
+        <i data-lucide="arrow-up-right" style="width:14px;height:14px"></i>
+      </a>
+    </div>
+    <div class="services-right">
+      <div class="svc r">
+        <div class="svc-index">01</div>
+        <div><div class="svc-name">Brand Identity</div><div class="svc-desc">Complete visual systems — logo, palette, typography, and guidelines — that give your brand an unmistakable presence across every touchpoint.</div></div>
+        <div class="svc-icon"><i data-lucide="hexagon" style="width:22px;height:22px"></i></div>
+      </div>
+      <div class="svc r d1">
+        <div class="svc-index">02</div>
+        <div><div class="svc-name">Social Media Design</div><div class="svc-desc">Scroll-stopping graphics built for Instagram, Facebook, TikTok, and WhatsApp — designed to grow your audience and drive real engagement.</div></div>
+        <div class="svc-icon"><i data-lucide="smartphone" style="width:22px;height:22px"></i></div>
+      </div>
+      <div class="svc r d2">
+        <div class="svc-index">03</div>
+        <div><div class="svc-name">Event Posters &amp; Flyers</div><div class="svc-desc">High-impact print and digital event materials that pack venues and generate anticipation before the doors even open.</div></div>
+        <div class="svc-icon"><i data-lucide="calendar" style="width:22px;height:22px"></i></div>
+      </div>
+      <div class="svc r d3">
+        <div class="svc-index">04</div>
+        <div><div class="svc-name">Print &amp; Packaging</div><div class="svc-desc">Business cards, letterheads, banners, menus, and product packaging — premium print-ready files designed to impress in the physical world.</div></div>
+        <div class="svc-icon"><i data-lucide="printer" style="width:22px;height:22px"></i></div>
+      </div>
+      <div class="svc r d4">
+        <div class="svc-index">05</div>
+        <div><div class="svc-name">Photography Layouts</div><div class="svc-desc">Portfolio composites, studio promos, and promotional layouts that place photography businesses in their best light.</div></div>
+        <div class="svc-icon"><i data-lucide="camera" style="width:22px;height:22px"></i></div>
+      </div>
+      <div class="svc r d5">
+        <div class="svc-index">06</div>
+        <div><div class="svc-name">Celebration &amp; Personal Designs</div><div class="svc-desc">Birthday shoutouts, anniversary cards, graduation invites — bespoke designs that make life's greatest moments unforgettable.</div></div>
+        <div class="svc-icon"><i data-lucide="gift" style="width:22px;height:22px"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTWORK STRIP -->
+<div class="artwork-strip">
+  <div class="artwork-strip-inner">
+    <div class="art-tile"><div class="art-tile-inner"><i data-lucide="hexagon" class="art-tile-icon" style="width:32px;height:32px"></i><div class="art-tile-cat">Identity</div><div class="art-tile-name">Brand<br>Design</div></div><div class="art-tile-num">01</div></div>
+    <div class="art-tile" style="background:#1a0e08;"><div class="art-tile-inner"><i data-lucide="smartphone" class="art-tile-icon" style="width:32px;height:32px"></i><div class="art-tile-cat">Digital</div><div class="art-tile-name">Social<br>Media</div></div><div class="art-tile-num">02</div></div>
+    <div class="art-tile" style="background:#0d1810;"><div class="art-tile-inner" style="background:rgba(40,160,60,.06);"><i data-lucide="camera" class="art-tile-icon" style="width:32px;height:32px;color:#5CB85C;"></i><div class="art-tile-cat">Photography</div><div class="art-tile-name">Studio<br>Layouts</div></div><div class="art-tile-num">03</div></div>
+    <div class="art-tile" style="background:#0d0d18;"><div class="art-tile-inner"><i data-lucide="calendar" class="art-tile-icon" style="width:32px;height:32px;color:#7B9FFF;"></i><div class="art-tile-cat">Events</div><div class="art-tile-name">Event<br>Posters</div></div><div class="art-tile-num">04</div></div>
+    <div class="art-tile" style="background:#18100d;"><div class="art-tile-inner"><i data-lucide="gift" class="art-tile-icon" style="width:32px;height:32px;color:#C9A84C;"></i><div class="art-tile-cat">Personal</div><div class="art-tile-name">Birthday<br>Cards</div></div><div class="art-tile-num">05</div></div>
+    <div class="art-tile" style="background:#180d14;"><div class="art-tile-inner"><i data-lucide="printer" class="art-tile-icon" style="width:32px;height:32px;color:#CF77A8;"></i><div class="art-tile-cat">Print</div><div class="art-tile-name">Print &amp;<br>Packaging</div></div><div class="art-tile-num">06</div></div>
+    <div class="art-tile" style="background:#101818;"><div class="art-tile-inner"><i data-lucide="monitor" class="art-tile-icon" style="width:32px;height:32px;color:#4DC5CF;"></i><div class="art-tile-cat">Advertising</div><div class="art-tile-name">Digital<br>Ads</div></div><div class="art-tile-num">07</div></div>
+    <div class="art-tile" style="background:#181408;"><div class="art-tile-inner"><i data-lucide="pen-tool" class="art-tile-icon" style="width:32px;height:32px"></i><div class="art-tile-cat">Logotype</div><div class="art-tile-name">Logo<br>Design</div></div><div class="art-tile-num">08</div></div>
+    <!-- Repeat -->
+    <div class="art-tile"><div class="art-tile-inner"><i data-lucide="hexagon" class="art-tile-icon" style="width:32px;height:32px"></i><div class="art-tile-cat">Identity</div><div class="art-tile-name">Brand<br>Design</div></div><div class="art-tile-num">01</div></div>
+    <div class="art-tile" style="background:#1a0e08;"><div class="art-tile-inner"><i data-lucide="smartphone" class="art-tile-icon" style="width:32px;height:32px"></i><div class="art-tile-cat">Digital</div><div class="art-tile-name">Social<br>Media</div></div><div class="art-tile-num">02</div></div>
+    <div class="art-tile" style="background:#0d1810;"><div class="art-tile-inner" style="background:rgba(40,160,60,.06);"><i data-lucide="camera" class="art-tile-icon" style="width:32px;height:32px;color:#5CB85C;"></i><div class="art-tile-cat">Photography</div><div class="art-tile-name">Studio<br>Layouts</div></div><div class="art-tile-num">03</div></div>
+    <div class="art-tile" style="background:#0d0d18;"><div class="art-tile-inner"><i data-lucide="calendar" class="art-tile-icon" style="width:32px;height:32px;color:#7B9FFF;"></i><div class="art-tile-cat">Events</div><div class="art-tile-name">Event<br>Posters</div></div><div class="art-tile-num">04</div></div>
+    <div class="art-tile" style="background:#18100d;"><div class="art-tile-inner"><i data-lucide="gift" class="art-tile-icon" style="width:32px;height:32px;color:#C9A84C;"></i><div class="art-tile-cat">Personal</div><div class="art-tile-name">Birthday<br>Cards</div></div><div class="art-tile-num">05</div></div>
+    <div class="art-tile" style="background:#180d14;"><div class="art-tile-inner"><i data-lucide="printer" class="art-tile-icon" style="width:32px;height:32px;color:#CF77A8;"></i><div class="art-tile-cat">Print</div><div class="art-tile-name">Print &amp;<br>Packaging</div></div><div class="art-tile-num">06</div></div>
+    <div class="art-tile" style="background:#101818;"><div class="art-tile-inner"><i data-lucide="monitor" class="art-tile-icon" style="width:32px;height:32px;color:#4DC5CF;"></i><div class="art-tile-cat">Advertising</div><div class="art-tile-name">Digital<br>Ads</div></div><div class="art-tile-num">07</div></div>
+    <div class="art-tile" style="background:#181408;"><div class="art-tile-inner"><i data-lucide="pen-tool" class="art-tile-icon" style="width:32px;height:32px"></i><div class="art-tile-cat">Logotype</div><div class="art-tile-name">Logo<br>Design</div></div><div class="art-tile-num">08</div></div>
+  </div>
+</div>
+
+<!-- STICKY SCROLL -->
+<div class="sticky-text-section" id="sticky-scroll">
+  <div class="sticky-text-inner">
+    <div class="sticky-phrase" id="sticky-phrase">
+      <span class="sp-line"><span class="sp-word">We</span> <span class="sp-word">Build</span></span>
+      <span class="sp-line"><em><span class="sp-word" id="scale-word">Visual</span></em></span>
+      <span class="sp-line"><span class="sp-word">Power</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section class="section-portfolio" id="portfolio">
+  <div class="portfolio-header">
+    <div class="r"><div class="section-label">Selected Work</div><h2 class="portfolio-title">Recent <em>Portfolio</em></h2></div>
+    <div class="portfolio-filter r">
+      <button class="pf-btn active">All</button>
+      <button class="pf-btn">Brand</button>
+      <button class="pf-btn">Print</button>
+      <button class="pf-btn">Digital</button>
+    </div>
+  </div>
+  <div class="portfolio-bento">
+    <div class="pb-item pb-item-1 r">
+      <div class="pb-visual" style="background:linear-gradient(135deg,#1a0800,#3d1500,#0b0906);">
+        <div style="text-align:center;padding:2rem;">
+          <i data-lucide="layers" style="width:48px;height:48px;color:var(--ember);display:block;margin:0 auto 1rem;"></i>
+          <div style="font-family:var(--serif);font-size:3rem;font-weight:700;color:var(--ember);line-height:.9;margin-bottom:.5rem;">ADVERTISING<br>CAMPAIGN</div>
+          <div style="font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(--pale);">EMNIC ARTS</div>
+        </div>
+      </div>
+      <div class="pb-label"><div class="pb-cat">Self-Promotion</div><div class="pb-name">Emnic Arts — Advertising Campaign</div></div>
+    </div>
+    <div class="pb-item pb-item-2 r d1">
+      <div class="pb-visual" style="background:linear-gradient(135deg,#061a06,#003300);">
+        <div style="text-align:center;padding:1.5rem;">
+          <i data-lucide="camera" style="width:32px;height:32px;color:#5CB85C;display:block;margin:0 auto .8rem;"></i>
+          <div style="font-family:var(--serif);font-size:1.8rem;font-weight:700;color:#5CB85C;line-height:1;">KAY MAGIC<br>PHOTOGRAPHY</div>
+        </div>
+      </div>
+      <div class="pb-label"><div class="pb-cat">Photography Promo</div><div class="pb-name">Kay Magic — Studio</div></div>
+    </div>
+    <div class="pb-item pb-item-3 r d2">
+      <div class="pb-visual" style="background:linear-gradient(135deg,#12081a,#20053a);">
+        <div style="text-align:center;padding:1.5rem;">
+          <i data-lucide="shopping-bag" style="width:32px;height:32px;color:#9B59B6;display:block;margin:0 auto .8rem;"></i>
+          <div style="font-family:var(--serif);font-size:1.8rem;font-weight:700;color:#9B59B6;line-height:1;">MIMIMTA<br>CLOSET</div>
+        </div>
+      </div>
+      <div class="pb-label"><div class="pb-cat">Fashion Retail</div><div class="pb-name">Mimimta Closet — Store Ad</div></div>
+    </div>
+    <div class="pb-item pb-item-4 r d1">
+      <div class="pb-visual" style="background:linear-gradient(135deg,#001220,#001a33);">
+        <div style="text-align:center;padding:1.5rem;">
+          <i data-lucide="cake" style="width:36px;height:36px;color:#4DC5CF;display:block;margin:0 auto .8rem;"></i>
+          <div style="font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--ash);line-height:1;margin-bottom:.3rem;">HAPPY<br>BIRTHDAY</div>
+          <div style="font-family:var(--mono);font-size:.65rem;letter-spacing:.2em;color:#4DC5CF;">28TH DEC.</div>
+        </div>
+      </div>
+      <div class="pb-label"><div class="pb-cat">Celebration Design</div><div class="pb-name">Emmanuel Chanyenga — Birthday</div></div>
+    </div>
+    <div class="pb-item pb-item-5 r d2">
+      <div class="pb-visual" style="background:linear-gradient(135deg,#1a0f00,#2d1a00);">
+        <div style="text-align:center;padding:1rem;">
+          <i data-lucide="pen-tool" style="width:28px;height:28px;color:var(--ember);display:block;margin:0 auto .6rem;"></i>
+          <div style="font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--ash);">LOGO<br>DESIGN</div>
+        </div>
+      </div>
+      <div class="pb-label"><div class="pb-cat">Logomark</div><div class="pb-name">Corporate Identity</div></div>
+    </div>
+    <div class="pb-item pb-item-6 r d2">
+      <div class="pb-visual" style="background:linear-gradient(135deg,#1a0010,#2d0020);">
+        <div style="text-align:center;padding:1rem;">
+          <i data-lucide="printer" style="width:24px;height:24px;color:#CF77A8;display:block;margin:0 auto .5rem;"></i>
+          <div style="font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--ash);">PRINT</div>
+        </div>
+      </div>
+      <div class="pb-label"><div class="pb-cat">Print</div><div class="pb-name">Packaging Design</div></div>
+    </div>
+    <div class="pb-item pb-item-7 r d3">
+      <div class="pb-visual" style="background:linear-gradient(135deg,#001818,#001a1a);">
+        <div style="text-align:center;padding:1rem;">
+          <i data-lucide="layout" style="width:24px;height:24px;color:#4DC5CF;display:block;margin:0 auto .5rem;"></i>
+          <div style="font-family:var(--serif);font-size:1.1rem;font-weight:600;color:var(--ash);">SOCIAL<br>MEDIA</div>
+        </div>
+      </div>
+      <div class="pb-label"><div class="pb-cat">Digital</div><div class="pb-name">Social Content</div></div>
+    </div>
+    <div class="pb-item pb-item-8 r d4">
+      <div class="pb-visual" style="background:linear-gradient(135deg,#181008,#1a1000);">
+        <div style="text-align:center;padding:1rem;">
+          <i data-lucide="monitor" style="width:24px;height:24px;color:var(--ember);display:block;margin:0 auto .5rem;"></i>
+          <div style="font-family:var(--serif);font-size:1.1rem;font-weight:600;color:var(--ash);">DIGITAL<br>ADS</div>
+        </div>
+      </div>
+      <div class="pb-label"><div class="pb-cat">Advertising</div><div class="pb-name">Digital Campaign</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section-process" id="process">
+  <div class="section-label r">How We Work</div>
+  <div class="process-wrap">
+    <div class="process-text r-l">
+      <h2>The<br><em>Creative</em><br>Process</h2>
+      <p>Every great design starts with deep listening. We follow a four-stage methodology that guarantees clarity, craft, and results every single time.</p>
+    </div>
+    <div class="process-steps-list">
+      <div class="ps-item r d1"><div class="ps-num">01</div><div><div class="ps-head">Discovery</div><div class="ps-body">We listen deeply to understand your brand, audience, goals, and competitive landscape before a single pixel is placed.</div></div></div>
+      <div class="ps-item r d2"><div class="ps-num">02</div><div><div class="ps-head">Concept</div><div class="ps-body">We develop bold creative directions tailored to your brief — each one rooted in strategic thinking and aesthetic ambition.</div></div></div>
+      <div class="ps-item r d3"><div class="ps-num">03</div><div><div class="ps-head">Refinement</div><div class="ps-body">You choose your direction, we obsess over every detail until the design is pixel-perfect and ready to move the world.</div></div></div>
+      <div class="ps-item r d4"><div class="ps-num">04</div><div><div class="ps-head">Delivery</div><div class="ps-body">All formats, all sizes — print-ready, web-ready, and social-ready files delivered directly to your inbox, on time.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section-about" id="about">
+  <div class="about-visual-wrap r-l">
+    <div class="about-frame">
+      <div class="about-monogram">EA</div>
+      <div class="about-divider"></div>
+      <div class="about-studio-name">Emnic Arts Studio</div>
+      <div class="about-tagline">Where bold ideas become<br>visual realities</div>
+    </div>
+    <div class="about-accent-block">
+      <div class="num">4+</div>
+      <div class="lbl">Years of Craft</div>
+    </div>
+  </div>
+  <div class="about-content r-r">
+    <div class="section-label">Who We Are</div>
+    <h2>Design Is Our<br><em>Language</em></h2>
+    <p>Emnic Arts is a Blantyre-based creative studio on a mission: to give African businesses visuals that compete on the world stage. We combine bold aesthetics with strategic thinking to produce designs that don't just look good — they work.</p>
+    <p>Whether you're a startup finding your visual voice or an established brand needing a fresh perspective, we bring the energy, skill, and obsession to make it happen.</p>
+    <div class="tools-grid">
+      <div class="tool-pill"><i data-lucide="layers" style="width:13px;height:13px"></i>Photoshop</div>
+      <div class="tool-pill"><i data-lucide="pen-tool" style="width:13px;height:13px"></i>Illustrator</div>
+      <div class="tool-pill"><i data-lucide="box" style="width:13px;height:13px"></i>Canva Pro</div>
+      <div class="tool-pill"><i data-lucide="file-text" style="width:13px;height:13px"></i>InDesign</div>
+      <div class="tool-pill"><i data-lucide="film" style="width:13px;height:13px"></i>After Effects</div>
+      <div class="tool-pill"><i data-lucide="figma" style="width:13px;height:13px"></i>Figma</div>
+    </div>
+    <a href="#contact" class="btn-ember" style="display:inline-flex;">
+      <span>Work With Us</span>
+      <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+    </a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-testimonials">
+  <div class="test-header">
+    <div class="r-l"><div class="section-label">Client Voices</div><h2>What They <em>Say</em></h2></div>
+    <p class="r-r">Our work speaks, but our clients speak louder. Here's what some of them have shared about working with Emnic Arts.</p>
+  </div>
+  <div class="test-scroll">
+    <div class="test-track">
+      <div class="t-card"><div class="t-card-quote">"</div><p class="t-card-text">Emnic Arts completely transformed our brand. The flyer they made for our launch event went viral on WhatsApp. Absolutely incredible craftsmanship.</p><div class="t-card-author"><div class="t-avatar-circle">TM</div><div><div class="t-name">Tiwonge Mwale</div><div class="t-role">Restaurant Owner — Blantyre</div></div></div></div>
+      <div class="t-card"><div class="t-card-quote">"</div><p class="t-card-text">Quick turnaround, professional quality, and they truly understood what I needed. My social media engagement tripled after the rebrand.</p><div class="t-card-author"><div class="t-avatar-circle">CN</div><div><div class="t-name">Chioma Nkosi</div><div class="t-role">Fashion Brand — Lilongwe</div></div></div></div>
+      <div class="t-card"><div class="t-card-quote">"</div><p class="t-card-text">The birthday design was absolutely stunning. Everyone was asking who made it. The detail and artistry are on another level entirely.</p><div class="t-card-author"><div class="t-avatar-circle">EC</div><div><div class="t-name">Emmanuel Chanyenga</div><div class="t-role">Personal Client — Blantyre</div></div></div></div>
+      <div class="t-card"><div class="t-card-quote">"</div><p class="t-card-text">I've worked with many designers but none match the creativity and responsiveness of Emnic Arts. They're my permanent creative partner.</p><div class="t-card-author"><div class="t-avatar-circle">BK</div><div><div class="t-name">Bright Kamwendo</div><div class="t-role">Events Company — Zomba</div></div></div></div>
+      <div class="t-card"><div class="t-card-quote">"</div><p class="t-card-text">Fast delivery, fair prices, and a genuine passion for the work. Emnic Arts doesn't just design — they think. That's rare.</p><div class="t-card-author"><div class="t-avatar-circle">AM</div><div><div class="t-name">Aisha Mkwezalamba</div><div class="t-role">NGO Communications — Mzuzu</div></div></div></div>
+      <!-- Duplicate for loop -->
+      <div class="t-card"><div class="t-card-quote">"</div><p class="t-card-text">Emnic Arts completely transformed our brand. The flyer they made for our launch event went viral on WhatsApp. Absolutely incredible craftsmanship.</p><div class="t-card-author"><div class="t-avatar-circle">TM</div><div><div class="t-name">Tiwonge Mwale</div><div class="t-role">Restaurant Owner — Blantyre</div></div></div></div>
+      <div class="t-card"><div class="t-card-quote">"</div><p class="t-card-text">Quick turnaround, professional quality, and they truly understood what I needed. My social media engagement tripled after the rebrand.</p><div class="t-card-author"><div class="t-avatar-circle">CN</div><div><div class="t-name">Chioma Nkosi</div><div class="t-role">Fashion Brand — Lilongwe</div></div></div></div>
+      <div class="t-card"><div class="t-card-quote">"</div><p class="t-card-text">Fast delivery, fair prices, and a genuine passion for the work. Emnic Arts doesn't just design — they think. That's rare.</p><div class="t-card-author"><div class="t-avatar-circle">AM</div><div><div class="t-name">Aisha Mkwezalamba</div><div class="t-role">NGO Communications — Mzuzu</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-cta" id="contact">
+  <div class="cta-bg-orb"></div>
+  <div class="cta-bg-text">EMNIC</div>
+  <div class="cta-inner">
+    <div class="cta-eyebrow r">Get In Touch</div>
+    <h2 class="cta-h r"><strong>Ready to</strong><em>Stand Out?</em></h2>
+    <p class="cta-sub r">Your competitors aren't sleeping. Let's build you something that stops the scroll, starts the conversation, and grows your business.</p>
+    <div class="cta-actions r">
+      <a href="tel:+265897367637" class="cta-phone">
+        <i data-lucide="phone" style="width:22px;height:22px;color:var(--ember)"></i>
+        +265 897 367 637
+      </a>
+      <a href="mailto:emmanueltembochanyenga@gmail.com" class="cta-email">
+        <i data-lucide="mail" style="width:16px;height:16px"></i>
+        emmanueltembochanyenga@gmail.com
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <a href="#" class="nav-brand" style="display:inline-flex;">
+        <div class="nav-emblem">EA</div>
+        <div class="nav-wordmark">Emnic Arts<em>Creative Studio</em></div>
+      </a>
+      <p class="footer-brand-desc">Blantyre's creative powerhouse — delivering bold, results-driven design for brands that refuse to be ordinary.</p>
+      <div class="footer-socials">
+        <a href="#" class="fsoc"><i data-lucide="facebook" style="width:15px;height:15px"></i></a>
+        <a href="#" class="fsoc"><i data-lucide="instagram" style="width:15px;height:15px"></i></a>
+        <a href="#" class="fsoc"><i data-lucide="linkedin" style="width:15px;height:15px"></i></a>
+        <a href="#" class="fsoc"><i data-lucide="message-circle" style="width:15px;height:15px"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-h">Services</div>
+      <ul class="footer-col-links">
+        <li><a href="#"><i data-lucide="chevron-right" style="width:10px;height:10px"></i>Brand Identity</a></li>
+        <li><a href="#"><i data-lucide="chevron-right" style="width:10px;height:10px"></i>Social Media</a></li>
+        <li><a href="#"><i data-lucide="chevron-right" style="width:10px;height:10px"></i>Event Posters</a></li>
+        <li><a href="#"><i data-lucide="chevron-right" style="width:10px;height:10px"></i>Print &amp; Packaging</a></li>
+        <li><a href="#"><i data-lucide="chevron-right" style="width:10px;height:10px"></i>Photography Layouts</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-h">Studio</div>
+      <ul class="footer-col-links">
+        <li><a href="#"><i data-lucide="chevron-right" style="width:10px;height:10px"></i>About</a></li>
+        <li><a href="#"><i data-lucide="chevron-right" style="width:10px;height:10px"></i>Portfolio</a></li>
+        <li><a href="#"><i data-lucide="chevron-right" style="width:10px;height:10px"></i>Process</a></li>
+        <li><a href="#"><i data-lucide="chevron-right" style="width:10px;height:10px"></i>Testimonials</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-h">Contact</div>
+      <ul class="footer-col-links">
+        <li><a href="tel:+265897367637"><i data-lucide="phone" style="width:10px;height:10px"></i>+265 897 367 637</a></li>
+        <li><a href="mailto:emmanueltembochanyenga@gmail.com"><i data-lucide="mail" style="width:10px;height:10px"></i>Email Studio</a></li>
+        <li><a href="#"><i data-lucide="map-pin" style="width:10px;height:10px"></i>Blantyre, Malawi</a></li>
+        <li><a href="#"><i data-lucide="message-circle" style="width:10px;height:10px"></i>WhatsApp Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Emnic Arts. All rights reserved.</p>
+    <p>Crafted with precision by <a href="#">Emnic Arts Studio</a></p>
+  </div>
+</footer>
+
+<script>
+lucide.createIcons();
+
+/* NAV SCROLL */
+const nav=document.getElementById('main-nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60),{passive:true});
+
+/* REVEAL */
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r,.r-l,.r-r').forEach(el=>io.observe(el));
+
+/* STICKY SCROLL TEXT */
+const ss=document.getElementById('sticky-scroll'),sp=document.getElementById('sticky-phrase'),sw=document.getElementById('scale-word');
+function onScroll(){
+  if(!ss)return;
+  const r=ss.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(ss.offsetHeight-innerHeight)));
+  if(p>.05&&!sp.classList.contains('visible'))sp.classList.add('visible');
+  const sp2=Math.max(0,Math.min(1,(p-.2)/.6));
+  sw.style.transform=`scale(${1+sp2*.6})`;
+  const fo=p>.85?1-(p-.85)*6.66:1;
+  sp.style.opacity=Math.max(0,fo);
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+
+/* SERVICE HOVER PARALLAX */
+document.querySelectorAll('.svc').forEach(s=>{
+  s.addEventListener('mousemove',e=>{
+    const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5;
+    s.style.transform=`translateX(${x*6}px)`;
+  });
+  s.addEventListener('mouseleave',()=>s.style.transform='');
+});
+
+/* ABOUT PARALLAX */
+const af=document.querySelector('.about-frame');
+if(af)window.addEventListener('scroll',()=>{
+  const r=af.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;
+  af.style.transform=`translateY(${c*.04}px)`;
+},{passive:true});
+
+/* HERO PARALLAX */
+const hc=document.querySelector('.hero-canvas');
+window.addEventListener('scroll',()=>{if(hc)hc.style.transform=`translateY(${scrollY*.25}px)`},{passive:true});
+
+/* COUNTER */
+function count(el,to,s){
+  const dur=1800,st=performance.now();
+  (function tick(now){
+    const p=Math.min(1,(now-st)/dur),e=1-Math.pow(1-p,4);
+    el.textContent=Math.floor(e*to)+s;
+    if(p<1)requestAnimationFrame(tick);
+  })(st);
+}
+const cio=new IntersectionObserver(e=>{
+  e.forEach(x=>{
+    if(x.isIntersecting){
+      const ns=document.querySelectorAll('.hsc-num');
+      if(ns[0])count(ns[0],200,'+');
+      if(ns[1])count(ns[1],50,'+');
+      cio.disconnect();
+    }
+  });
+},{threshold:.5});
+const hs=document.querySelector('.hero-stat-cards');
+if(hs)cio.observe(hs);
+
+/* PORTFOLIO FILTER */
+document.querySelectorAll('.pf-btn').forEach(b=>b.addEventListener('click',function(){
+  document.querySelectorAll('.pf-btn').forEach(x=>x.classList.remove('active'));
+  this.classList.add('active');
+}));
+
+/* SMOOTH ANCHORS */
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href'));
+  if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+}));
+
+setTimeout(()=>lucide.createIcons(),100);
+</script>
+</body>
+</html>
